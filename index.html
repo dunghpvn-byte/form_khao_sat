@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khảo sát thông tin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Phiếu Khảo Sát</h1>
+            <p>Vui lòng điền đầy đủ thông tin bên dưới.</p>
+        </header>
+        
+        <form id="khaoSatForm">
+            <div class="form-group">
+                <label for="ten_nguoi_khao_sat">Họ và tên người khảo sát</label>
+                <input type="text" id="ten_nguoi_khao_sat" name="ten_nguoi_khao_sat" placeholder="Nhập họ và tên" required>
+            </div>
+
+            <div class="form-group">
+                <label for="thoi_gian_khao_sat">Thời gian khảo sát</label>
+                <input type="datetime-local" id="thoi_gian_khao_sat" name="thoi_gian_khao_sat" required>
+            </div>
+
+            <div class="form-group">
+                <label for="so_dien_thoai">Số điện thoại</label>
+                <input type="tel" id="so_dien_thoai" name="so_dien_thoai" placeholder="Nhập số điện thoại" required pattern="[0-9]{10,11}">
+            </div>
+
+            <div class="form-group">
+                <label for="dia_chi">Địa chỉ</label>
+                <textarea id="dia_chi" name="dia_chi" rows="3" placeholder="Nhập địa chỉ chi tiết" required></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span>Gửi thông tin</span>
+                <div class="spinner" id="loadingSpinner"></div>
+            </button>
+        </form>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">Gửi thông tin thành công!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
